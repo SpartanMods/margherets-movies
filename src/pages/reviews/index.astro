@@ -5,7 +5,10 @@ import { loadReviews } from '../../lib/load.js';
 import { TIERS, tierFor } from '../../lib/tiers.js';
 
 const reviews = loadReviews();
-const genres = [...new Set(reviews.flatMap((r) => r.genres))].sort();
+// Genre chips, most-reviewed first, each with its count.
+const genreCounts = new Map();
+for (const g of reviews.flatMap((r) => r.genres)) genreCounts.set(g, (genreCounts.get(g) ?? 0) + 1);
+const genres = [...genreCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const decades = [...new Set(reviews.map((r) => r.decade).filter(Boolean))].sort().reverse();
 const tiersUsed = TIERS.filter((t) => reviews.some((r) => tierFor(r.score)?.slug === t.slug));
 ---
@@ -23,13 +26,19 @@ const tiersUsed = TIERS.filter((t) => reviews.some((r) => tierFor(r.score)?.slug
         <button class="chip" type="button" data-tier-filter="" aria-pressed="true">All</button>
         {tiersUsed.map((t) => <button class="chip" type="button" data-tier-filter={t.slug} data-step={t.step} aria-pressed="false">{t.name}</button>)}
       </div>
+      {genres.length > 0 && (
+        <div class="filters__row" role="group" aria-label="Filter by genre">
+          <span class="filters__label">Genre</span>
+          <button class="chip" type="button" data-genre-filter="" aria-pressed="true">All</button>
+          {genres.map(([g, n]) => (
+            <button class="chip" type="button" data-genre-filter={g} aria-pressed="false">
+              {g} <span class="chip__count" aria-label={`${n} ${n === 1 ? 'review' : 'reviews'}`}>{n}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <div class="filters__row">
         <span class="filters__label">Refine</span>
-        <label class="visually-hidden" for="f-genre">Genre</label>
-        <select class="select" id="f-genre" data-genre>
-          <option value="">All genres</option>
-          {genres.map((g) => <option value={g}>{g}</option>)}
-        </select>
         <label class="visually-hidden" for="f-decade">Decade</label>
         <select class="select" id="f-decade" data-decade>
           <option value="">All decades</option>
@@ -59,20 +68,37 @@ const tiersUsed = TIERS.filter((t) => reviews.some((r) => tierFor(r.score)?.slug
     const grid = document.querySelector('[data-grid]');
     const cards = [...document.querySelectorAll('[data-card]')];
     const tierBtns = [...document.querySelectorAll('[data-tier-filter]')];
-    const genreSel = document.querySelector('[data-genre]');
+    const genreBtns = [...document.querySelectorAll('[data-genre-filter]')];
     const decadeSel = document.querySelector('[data-decade]');
     const sortSel = document.querySelector('[data-sort]');
     const count = document.querySelector('[data-count]');
     const empty = document.querySelector('[data-empty]');
+
+    // Filters live in the URL (?tier=, ?genre=, ?decade=, ?sort=) so a filtered view can be linked and shared.
     const params = new URLSearchParams(location.search);
+    const known = (value, options) => (options.includes(value) ? value : '');
+    // Tier and genre are kept as given: a linked tier with no reviews yet shows the empty state, as before.
     let tier = params.get('tier') || '';
+    let genre = params.get('genre') || '';
+    decadeSel.value = known(params.get('decade') || '', [...decadeSel.options].map((o) => o.value));
+    sortSel.value = known(params.get('sort') || '', [...sortSel.options].map((o) => o.value)) || 'date';
+
+    function syncUrl() {
+      const q = new URLSearchParams();
+      if (tier) q.set('tier', tier);
+      if (genre) q.set('genre', genre);
+      if (decadeSel.value) q.set('decade', decadeSel.value);
+      if (sortSel.value !== 'date') q.set('sort', sortSel.value);
+      const qs = q.toString();
+      history.replaceState(null, '', qs ? `${location.pathname}?${qs}` : location.pathname);
+    }
 
     function apply() {
-      const g = genreSel.value, d = decadeSel.value, s = sortSel.value;
+      const d = decadeSel.value, s = sortSel.value;
       let shown = 0;
       for (const c of cards) {
         const ok = (!tier || c.dataset.tier === tier)
-          && (!g || c.dataset.genres.split('|').includes(g))
+          && (!genre || c.dataset.genres.split('|').includes(genre))
           && (!d || c.dataset.decade === d);
         c.hidden = !ok;
         if (ok) { shown++; c.classList.add('is-in'); }
@@ -85,11 +111,13 @@ const tiersUsed = TIERS.filter((t) => reviews.some((r) => tierFor(r.score)?.slug
       });
       sorted.forEach((c) => grid.appendChild(c));
       tierBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tierFilter === tier)));
+      genreBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.genreFilter === genre)));
       count.textContent = `${shown} ${shown === 1 ? 'review' : 'reviews'}`;
       empty.hidden = shown !== 0;
     }
-    tierBtns.forEach((b) => b.addEventListener('click', () => { tier = b.dataset.tierFilter; apply(); }));
-    [genreSel, decadeSel, sortSel].forEach((el) => el.addEventListener('change', apply));
+    tierBtns.forEach((b) => b.addEventListener('click', () => { tier = b.dataset.tierFilter; apply(); syncUrl(); }));
+    genreBtns.forEach((b) => b.addEventListener('click', () => { genre = b.dataset.genreFilter; apply(); syncUrl(); }));
+    [decadeSel, sortSel].forEach((el) => el.addEventListener('change', () => { apply(); syncUrl(); }));
     apply();
   </script>
 </Base>

@@ -79,7 +79,7 @@ const jsonLd = {
           {r.headline && <p class="headline">{r.headline}</p>}
           <div class="facts">
             {r.year && <span class="chip">{r.year}</span>}
-            {r.genres.map((g) => <span class="chip">{g}</span>)}
+            {r.genres.map((g) => <a class="chip" href={`${url('reviews/')}?genre=${encodeURIComponent(g)}`} aria-label={`More ${g} reviews`}>{g}</a>)}
             {runtime && <span class="chip">{runtime}</span>}
             {r.credits.rated && <span class="chip">Rated {r.credits.rated}</span>}
             {r.credits.director?.[0] && <span class="chip">Dir. {r.credits.director.join(', ')}</span>}

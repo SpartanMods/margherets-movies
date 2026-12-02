@@ -597,6 +597,8 @@ a.chip:hover, button.chip:hover { border-color: var(--line-strong); color: var(-
 .filters__label { font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); margin-right: 6px; min-width: 64px; }
 .filters button.chip[aria-pressed='true'] { background: color-mix(in srgb, var(--tier-color, var(--gold)) 22%, var(--surface)); border-color: var(--tier-color, var(--gold)); color: var(--ink); }
 .filters button.chip { cursor: pointer; }
+.chip__count { font-size: 0.66rem; letter-spacing: 0.04em; color: var(--muted); }
+.filters button.chip[aria-pressed='true'] .chip__count { color: var(--ink-2); }
 .filters button.chip[data-step]::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--tier-color); }
 .select {
   appearance: none; font-family: var(--font-label); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--ink);

@@ -117,5 +117,25 @@
     "poster": "tmdb/bugonia-2025-poster.webp",
     "backdrop": "tmdb/bugonia-2025-backdrop.webp",
     "fetchedAt": "2026-11-23"
+  },
+  "fatman-2020": {
+    "id": 602211,
+    "title": "Fatman",
+    "year": 2020,
+    "genres": [
+      "Action",
+      "Fantasy",
+      "Comedy"
+    ],
+    "runtime": 100,
+    "poster": "tmdb/fatman-2020-poster.webp",
+    "backdrop": "tmdb/fatman-2020-backdrop.webp",
+    "fetchedAt": "2026-12-02",
+    "stills": [
+      "tmdb/fatman-2020-still-1.webp",
+      "tmdb/fatman-2020-still-2.webp",
+      "tmdb/fatman-2020-still-3.webp",
+      "tmdb/fatman-2020-still-4.webp"
+    ]
   }
 }

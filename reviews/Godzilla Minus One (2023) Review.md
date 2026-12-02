@@ -69,3 +69,9 @@ Stop here if you haven't seen it.
 The ending is worth slowing down on. Noriko gets caught in the Ginza blast, and for the whole last act we think she's dead. Kōichi plans one last kamikaze run in a Shinden fighter, straight into Godzilla's mouth. What he doesn't know is that Tachibana fitted the plane with an ejection seat. He punches out and lives, and it's the first time in the movie he actually chooses to.
 
 Then the telegram: Noriko survived and she's in the hospital. Godzilla movies almost never end this happy, so I was ready to enjoy it, until I noticed the dark mark creeping up her neck. Pair that with the last shot of Godzilla's remains regenerating as they sink, and I can't help wondering whether she's been infected with whatever mutated him. The movie doesn't say, and I like that it leaves it hanging.
+
+## Publish pack
+
+Pull quote: "Blockbusters usually cut away from this kind of grief. This one sits in it."
+
+Tags: Godzilla Minus One, Godzilla, Takashi Yamazaki, Ryunosuke Kamiki, Minami Hamabe, Munetaka Aoki, Naoki Satō, Toho, kaiju, war drama, 2023
