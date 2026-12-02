@@ -1,0 +1,46 @@
+name: Save TMDB art
+
+# When a review or the Coming Attractions list changes, fetch any missing posters,
+# backdrops and stills from TMDB and commit them back to the same branch, so the
+# site never depends on TMDB (or a working key) to show art for films it already has.
+# Commits made with GITHUB_TOKEN do not start other workflows, so this cannot loop.
+
+on:
+  push:
+    paths:
+      - 'reviews/**'
+      - 'src/data/coming-attractions.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: save-tmdb-art-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch missing art from TMDB
+        run: node scripts/fetch-tmdb.mjs
+      - name: Commit new art
+        run: |
+          git add public/tmdb src/data/tmdb-cache.json
+          if git diff --cached --quiet; then
+            echo "No new art to save."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Save TMDB art for new films"
+          git push

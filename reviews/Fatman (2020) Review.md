@@ -83,4 +83,6 @@ Tags: Fatman, Mel Gibson, Walton Goggins, Eshom Nelms, Ian Nelms, action, Christ
 
 Published: December 1, 2026
 
+Genres: Action, Comedy, Thriller
+
 Credits: Directed by Eshom Nelms and Ian Nelms. Written by Eshom Nelms and Ian Nelms. Starring Mel Gibson, Walton Goggins, Marianne Jean-Baptiste, Chance Hurstfield. 1h 40m. Rated R. Where to watch (US, as of December 1, 2026): not streaming on a subscription service; to rent or buy on Prime Video, YouTube, Google TV and Plex.
